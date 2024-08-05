@@ -1,0 +1,131 @@
+Nomes: Gustavo Baron Lauritzen e Matheus Baron Lauritzen
+
+Relatório Atividade 22/05/2024
+
+Segue abaixo os códigos e comentários para o exercício 1:
+
+/*CRIACAO DO SCHEMA DEV*/
+CREATE SCHEMA IF NOT EXISTS dev;
+SET SEARCH_PATH = dev;
+
+/*Criacao de um novo superusuario chamado user1 com privilégios de superusuario*/
+CREATE ROLE user1 WITH LOGIN SUPERUSER PASSWORD 'password1';
+
+/*Depois de fazer a conexao como user1, segue codigo de criacao do superusuário user2*/
+CREATE ROLE user2 WITH LOGIN SUPERUSER PASSWORD 'password2';
+
+/*Como user 1, segue codigo de criacao de um esquema chamado meuBanco:*/
+CREATE SCHEMA meuBanco;
+SET SEARCH_PATH = meuBanco;
+
+/*Criacao da tabela conta dentro do schema meuBanco*/
+CREATE TABLE meuBanco.conta (
+    conta_id SERIAL PRIMARY KEY,
+    cliente_nome VARCHAR(100)
+);
+
+/*Como user2, segue codigo para remover o user1*/
+DROP ROLE user1;
+
+/*Transferindo a propriedade do esquema meuBanco e da tabela conta para user2*/
+-- Como superusuário user2
+ALTER SCHEMA meuBanco OWNER TO user2;
+ALTER TABLE meuBanco.conta OWNER TO user2;
+
+/*tentando novamente remover o user1*/
+DROP ROLE user1;
+
+/*Agora depois de conectar superusuario postgres, segue o código para deletar o user2*/
+DROP ROLE user2;
+
+/*Observação: Essa última tentativa de deletar o user2 a partir do superusuario postgres
+não funcionou pois é necessário transferir a propriedade dos objetos que estão ligados ao
+user2 para o superusuario postgres*/
+
+Respostas das perguntas de reflexão:
+
+a. Por que a remoção de user1 pode falhar inicialmente?
+A remoção de user1 pode falhar inicialmente porque user1 possui objetos no banco de dados. 
+Em PostgreSQL, um usuário que possui objetos não pode ser removido até que a propriedade 
+desses objetos seja transferida ou os objetos sejam deletados.
+
+b. Quais comandos você utilizou para transferir a propriedade dos objetos de banco de dados?
+Os comandos utilizados para transferir a propriedade foram:
+
+ALTER SCHEMA meuBanco OWNER TO user2;
+ALTER TABLE meuBanco.conta OWNER TO user2;
+
+c. Qual a importância de gerenciar cuidadosamente os privilégios e propriedades em um ambiente 
+de banco de dados?
+Gerenciar cuidadosamente os privilégios e propriedades em um ambiente de banco de dados é importante
+para garantir a segurança, integridade e funcionamento correto do sistema. Permissões inadequadas 
+podem levar a acessos não autorizados, perda de dados, ou ações não intencionais que podem comprometer
+a estabilidade e segurança do banco de dados. Além disso, a propriedade adequada dos objetos é crucial
+para a manutenção, backup, e recuperação de dados, bem como para a gestão eficiente de usuários e 
+recursos.
+
+Segue abaixo os códigos e comentários para o exercício 2:
+
+--Criacao do schema dev
+CREATE SCHEMA IF NOT EXISTS dev;
+SET SEARCH_PATH = dev;
+
+--Criacao dos papéis
+CREATE ROLE role_desenvolvedor;
+CREATE ROLE role_analista;
+
+--*** 1. Criação de Papéis:
+-- Conceder privilégios para criar tabelas e inserir dados em todas as tabelas do esquema dev
+GRANT CREATE ON SCHEMA dev TO role_desenvolvedor;
+GRANT INSERT ON ALL TABLES IN SCHEMA dev TO role_analista;
+
+-- Conceder privilégios para consultar (SELECT) dados nas tabelas do esquema dev
+GRANT SELECT ON ALL TABLES IN SCHEMA dev TO role_analista;
+
+--*** 2. Criação de Usuários e Atribuição de Papéis:
+-- Criar o usuário usuario_dev
+CREATE USER usuario_dev WITH PASSWORD 'senha_dev';
+
+-- Atribuir usuario_dev ao papel role_desenvolvedor
+GRANT role_desenvolvedor TO usuario_dev;
+
+-- Criar o usuário usuario_analista
+CREATE USER usuario_analista WITH PASSWORD 'senha_analista';
+
+-- Atribuir usuario_analista ao papel role_analista
+GRANT role_analista TO usuario_analista;
+
+--*** 3. Concessão de Privilégios Adicionais:
+-- Conceder privilégios de UPDATE nas tabelas do esquema dev para role_desenvolvedor
+GRANT UPDATE ON ALL TABLES IN SCHEMA dev TO role_desenvolvedor;
+
+-- Adicionar privilégios de CREATE ao role_analista
+GRANT CREATE ON SCHEMA dev TO role_analista;
+
+--*** 4. Revisão de Privilégios e Remoção de Papéis/Usuários:
+-- Revogar o privilégio de INSERT do role_desenvolvedor
+REVOKE INSERT ON ALL TABLES IN SCHEMA dev FROM role_desenvolvedor;
+
+--*** 5. Remova usuario_analista do papel role_analista.
+-- Remover usuario_analista do papel role_analista
+REVOKE role_analista FROM usuario_analista CASCADE;
+
+--*** 6. Após confirmar que não há mais usuários atribuídos a role_analista, remova o papel role_analista.
+-- Verificar se não há mais usuários atribuídos a role_analista
+SELECT usename
+FROM pg_user
+WHERE usesysid = ANY (
+    SELECT member
+    FROM pg_auth_members
+    WHERE roleid = (
+        SELECT oid
+        FROM pg_roles
+        WHERE rolname = 'role_analista'
+    )
+);
+
+-- Se nenhum usuário for retornado na consulta acima, remover o papel role_analista
+DROP ROLE IF EXISTS role_analista;
+
+
+

@@ -1,0 +1,4 @@
+Pergunta 1 e 2:
+https://dados.gov.br/dados/conjuntos-dados/sistema-de-analise-e-monitoramento-da-efetividade-de-gestao-samge
+
+Obs: o arquivo .qvs é o projeto Qlik Sense, contém scripts para criação da estrutura usada em ambas as perguntas com a mesma base

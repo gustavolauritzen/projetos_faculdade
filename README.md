@@ -1,4 +1,4 @@
-# Repositório Acadêmico - Ciência da Computação
+# [PT-BR] Repositório Acadêmico - Ciência da Computação
 
 Este repositório contém o acervo completo dos meus trabalhos e materiais de estudo desenvolvidos ao longo do curso de graduação em Ciência da Computação.
 
@@ -30,7 +30,7 @@ Este repositório serve como registro histórico da minha evolução acadêmica 
 
 ---
 
-# Academic Repository - Computer Science
+# [EN] Academic Repository - Computer Science
 
 This repository contains the complete collection of my work and study materials developed throughout my undergraduate degree in Computer Science.
 

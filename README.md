@@ -1,11 +1,61 @@
-Welcome to my repository of graduation codes and projects! 🎓🚀
+# Repositório Acadêmico - Ciência da Computação
 
-In this repository, you will find a collection of the hard work and dedication I poured into various coding projects during my academic journey. Inside this repository, you'll discover a diverse array of projects spanning different programming languages, frameworks, and domains. From web development and mobile applications to data analysis and machine learning models, I've explored a wide range of fields, reflecting my passion for versatile and innovative technologies.
+Este repositório contém o acervo completo dos meus trabalhos e materiais de estudo desenvolvidos ao longo do curso de graduação em Ciência da Computação.
 
-Each project comes with detailed documentation, providing insights into the problem statements, methodologies, and solutions implemented. I have strived to ensure clarity and readability in the code, making it easy for fellow developers to understand and potentially collaborate on enhancements.
+## Estrutura do Repositório
 
-My journey as a student has been a tremendous learning experience, and I believe this repository reflects the growth I've achieved throughout my academic years. Whether you're an aspiring developer seeking inspiration, an employer looking to gauge my skills, or a fellow coder interested in collaboration, you'll find something intriguing in this repository.
+O projeto está dividido em duas pastas principais:
 
-I welcome constructive feedback and suggestions to further improve and refine these projects. If you have any questions or would like to discuss potential collaborations, feel free to reach out to me.
+### 📁 `materiais/`
+Reúne conteúdos didáticos, anotações de aula, slides, exercícios resolvidos e materiais de apoio utilizados durante o curso. Cada semestre possui suas próprias subpastas organizadas por disciplina.
 
-Thank you for visiting my repository, and I hope you enjoy exploring the culmination of my hard work, passion, and dedication! Happy coding! 💻🎉
+### 📁 `trabalhos/`
+Concentra todos os projetos práticos, trabalhos acadêmicos, implementações de algoritmos e códigos desenvolvidos como atividades avaliativas das disciplinas.
+
+## Tecnologias e Linguagens
+
+Ao longo da graduação, trabalhei com diversas tecnologias, incluindo:
+
+- Linguagens: C++, C#, Kotlin, Python, Java, JavaScript, SQL, entre outras.
+- Frameworks e Bibliotecas: Unity, React, Node.js, entre outros.
+- Ferramentas: Git, Unity Engine, IDEs variadas
+
+## Observações
+
+Este repositório serve como registro histórico da minha evolução acadêmica e técnica. Os códigos e materiais refletem diferentes estágios de aprendizado, desde conceitos básicos até implementações mais complexas e projetos interdisciplinares.
+
+---
+
+**Sobre o Repositório**: Criado e mantido como arquivo pessoal da jornada acadêmica em Ciência da Computação.
+
+---
+
+# Academic Repository - Computer Science
+
+This repository contains the complete collection of my work and study materials developed throughout my undergraduate degree in Computer Science.
+
+## Repository Structure
+
+The project is divided into two main folders:
+
+### 📁 `materiais/`
+Gathers educational content, class notes, slides, solved exercises, and support materials used during the course. Each semester has its own subfolders organized by subject.
+
+### 📁 `trabalhos/`
+Concentrates all practical projects, academic assignments, algorithm implementations, and code developed as evaluative activities for the courses.
+
+## Technologies and Languages
+
+Throughout my undergraduate studies, I worked with various technologies, including:
+
+- Languages: C++, C#, Kotlin, Python, Java, JavaScript, SQL, among others.
+- Frameworks and Libraries: Unity, React, Node.js, among others.
+- Tools: Git, Unity Engine, various IDEs
+
+## Notes
+
+This repository serves as a historical record of my academic and technical evolution. The code and materials reflect different learning stages, from basic concepts to more complex implementations and interdisciplinary projects.
+
+---
+
+**About the Repository**: Created and maintained as a personal archive of my academic journey in Computer Science.
